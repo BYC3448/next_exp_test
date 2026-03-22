@@ -11,28 +11,40 @@
     <section class="card">
       <h1>AI 물리 실험 설계 앱</h1>
       <p class="subtitle">
-        학년과 단원을 입력하면 AI가 물리 실험 설계안을 생성합니다.
+        교육과정 구조에 맞춰 과정을 선택하고, 핵심 개념을 눌러 실험 설계안을 생성합니다.
       </p>
 
-      <div class="form-group">
-        <label for="grade">학년</label>
-        <select id="grade">
-          <option value="고1">고1</option>
-          <option value="고2">고2</option>
-          <option value="고3">고3</option>
-        </select>
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="schoolLevel">학교급</label>
+          <select id="schoolLevel"></select>
+        </div>
+
+        <div class="form-group">
+          <label for="courseType">과정</label>
+          <select id="courseType"></select>
+        </div>
+
+        <div class="form-group">
+          <label for="subject">과목</label>
+          <select id="subject"></select>
+        </div>
+
+        <div class="form-group">
+          <label for="unit">단원</label>
+          <select id="unit"></select>
+        </div>
       </div>
 
-      <div class="form-group">
-        <label for="unit">단원</label>
-        <input
-          type="text"
-          id="unit"
-          placeholder="예: 힘과 운동"
-        />
-      </div>
+      <section class="concept-section">
+        <div class="concept-header">
+          <h2>핵심 개념 선택</h2>
+          <span id="selectedConceptText" class="selected-concept">선택된 개념 없음</span>
+        </div>
+        <div id="conceptButtons" class="concept-buttons"></div>
+      </section>
 
-      <button id="generateBtn">실험 생성</button>
+      <button id="generateBtn" type="button">실험 생성</button>
 
       <section class="result-section">
         <div class="result-header">
@@ -44,6 +56,6 @@
     </section>
   </main>
 
-  <script src="script.js"></script>
+  <script type="module" src="script.js"></script>
 </body>
 </html>

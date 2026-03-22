@@ -8,7 +8,7 @@ export default async function handler(req, res) {
 
     if (!apiKey) {
       return res.status(500).json({
-        error: "서버 환경변수 GEMINI_API_KEY가 설정되지 않았습니다.",
+        error: "서버 환경변수 GEMINI_API_KEY가 설정되지 않았습니다."
       });
     }
 
@@ -18,7 +18,7 @@ export default async function handler(req, res) {
 
     if (!systemPrompt || !userPrompt) {
       return res.status(400).json({
-        error: "systemPrompt와 userPrompt가 필요합니다.",
+        error: "systemPrompt와 userPrompt가 필요합니다."
       });
     }
 
@@ -27,51 +27,48 @@ export default async function handler(req, res) {
       {
         method: "POST",
         headers: {
-          "Content-Type": "application/json",
+          "Content-Type": "application/json"
         },
         body: JSON.stringify({
           contents: [
             {
-              role: "user",
               parts: [
                 {
-                  text: `${systemPrompt}\n\n${userPrompt}`,
-                },
-              ],
-            },
+                  text: `${systemPrompt}\n\n${userPrompt}`
+                }
+              ]
+            }
           ],
           generationConfig: {
-            temperature: 0.7,
+            temperature: 0.4,
             topP: 0.95,
             topK: 40,
-            maxOutputTokens: 4096,
-          },
-        }),
+            maxOutputTokens: 4096
+          }
+        })
       }
     );
 
     const data = await geminiResponse.json();
 
     if (!geminiResponse.ok) {
-      const message =
-        data?.error?.message || "Gemini API 요청에 실패했습니다.";
+      const message = data?.error?.message || "Gemini API 요청에 실패했습니다.";
       return res.status(geminiResponse.status).json({ error: message });
     }
 
     const resultText =
-      data?.candidates?.[0]?.content?.parts?.map((part) => part.text).join("\n") ||
-      "";
+      data?.candidates?.[0]?.content?.parts?.map((part) => part.text).join("\n") || "";
 
     if (!resultText) {
       return res.status(500).json({
-        error: "AI 응답에서 텍스트를 추출하지 못했습니다.",
+        error: "AI 응답에서 텍스트를 추출하지 못했습니다."
       });
     }
 
     return res.status(200).json({ result: resultText });
   } catch (error) {
     return res.status(500).json({
-      error: error.message || "서버 내부 오류가 발생했습니다.",
+      error: error.message || "서버 내부 오류가 발생했습니다."
     });
   }
 }
