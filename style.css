@@ -1,0 +1,80 @@
+/* 페이지 전체 기본 스타일 */
+body {
+  font-family: Arial, "Malgun Gothic", sans-serif;
+  background-color: #f4f6f8;
+  margin: 0;
+  padding: 0;
+  color: #222;
+}
+
+/* 화면 가운데 정렬용 컨테이너 */
+.container {
+  max-width: 800px;
+  margin: 40px auto;
+  background-color: #ffffff;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+}
+
+h1 {
+  margin-top: 0;
+  text-align: center;
+}
+
+.description {
+  text-align: center;
+  color: #555;
+  margin-bottom: 30px;
+}
+
+/* 입력 영역 */
+.form-box {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 30px;
+}
+
+label {
+  font-weight: bold;
+}
+
+select,
+input,
+button {
+  padding: 12px;
+  font-size: 16px;
+  border-radius: 8px;
+}
+
+select,
+input {
+  border: 1px solid #cccccc;
+}
+
+button {
+  border: none;
+  background-color: #2563eb;
+  color: white;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #1d4ed8;
+}
+
+/* 결과 영역 */
+.result-box {
+  margin-top: 20px;
+}
+
+#result {
+  background-color: #f8fafc;
+  border: 1px solid #dbe2ea;
+  padding: 16px;
+  border-radius: 8px;
+  min-height: 250px;
+  white-space: pre-wrap; /* 줄바꿈 유지 */
+  line-height: 1.6;
+}
