@@ -5,7 +5,7 @@ const generateBtn = document.getElementById("generateBtn");
 const resultBox = document.getElementById("result");
 
 // Gemini API 키를 여기에 입력하세요.
-const API_KEY = "YOUR_API_KEY";
+const API_KEY = "AIzaSyA5Rm4rZI59CzPikhFkj9cV0Ac3vNHKS_k";
 
 // 시스템 프롬프트: AI가 어떤 기준으로 답해야 하는지 정하는 역할
 const systemPrompt = `
